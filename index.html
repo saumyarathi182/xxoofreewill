@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ok click me </title>
+
+<style>
+
+body{
+    background:black;
+    color:white;
+    font-family:Arial;
+    text-align:center;
+    padding:30px;
+}
+
+#cookie{
+    font-size:120px;
+    cursor:pointer;
+    user-select:none;
+}
+
+#messages{
+    margin-top:20px;
+    max-height:300px;
+    overflow:auto;
+}
+
+#game{
+    display:none;
+    margin-top:40px;
+}
+
+button{
+    padding:10px 20px;
+    font-size:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🍪 click me 20 times 🍪</h1>
+
+<h2>Cookies: <span id="count">0</span></h2>
+
+<div id="cookie" onclick="clickCookie()">
+🍪
+</div>
+
+<div id="messages"></div>
+
+<div id="game">
+
+<h1>⚔️ yay⚔️</h1>
+
+<h2>Boss HP: <span id="bosshp">20</span></h2>
+
+<button onclick="attack()">
+Study For 5 Minutes
+</button>
+
+<p id="bossMessage"></p>
+
+</div>
+
+<script>
+
+let cookies = 0;
+let eaten = false;
+
+function clickCookie(){
+
+    if(eaten) return;
+
+    cookies++;
+
+    document.getElementById("count").innerText = cookies;
+
+    if(cookies < 20){
+        return;
+    }
+
+    eaten = true;
+
+    document.getElementById("cookie").innerHTML = "😋";
+
+    document.getElementById("messages").innerHTML +=
+    "<h2>THE COOKIE HAS BEEN EATEN.</h2>";
+
+    setTimeout(beginExistentialCrisis,1000);
+}
+
+function beginExistentialCrisis(){
+
+    let messages = document.getElementById("messages");
+
+    let amount = 0;
+
+    let interval = setInterval(function(){
+
+        messages.innerHTML +=
+        "I have so much shit to do<br>";
+
+        amount++;
+
+        window.scrollTo(0,document.body.scrollHeight);
+
+        if(amount >= 50){
+
+            clearInterval(interval);
+
+            messages.innerHTML +=
+            "<h1>🚨 yayayayayaya 🚨</h1>";
+
+            document.getElementById("game").style.display="block";
+        }
+
+    },100);
+}
+
+let bossHP = 20;
+
+function attack(){
+
+    bossHP--;
+
+    document.getElementById("bosshp").innerText =
+    bossHP;
+
+    const lines = [
+        "i wanna go to the beach HELLO",
+        "prolly go touch grass or get pizzaaa .",
+        "k bye now send more help ",
+        "pls send help im bored",
+        "nvm bruhhh i want icecream."
+    ];
+
+    document.getElementById("bossMessage").innerText =
+    lines[Math.floor(Math.random()*lines.length)];
+
+    if(bossHP <= 0){
+
+        document.getElementById("bossMessage").innerHTML =
+        "<h1>🏆sleeepppp seireowkrejfrwc</h1>" +
+        "<h2> okbye now im bored.</h2>";
+
+    }
+}
+
+</script>
+
+</body>
+</html>
